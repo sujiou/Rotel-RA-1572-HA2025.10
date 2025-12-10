@@ -3,10 +3,7 @@ import logging
 import voluptuous as vol
 
 from homeassistant.components.media_player import MediaPlayerEntity
-from homeassistant.components.media_player.const import (
-    SUPPORT_TURN_ON, SUPPORT_TURN_OFF, SUPPORT_VOLUME_SET, SUPPORT_VOLUME_MUTE,
-    SUPPORT_VOLUME_STEP, SUPPORT_SELECT_SOURCE
-)
+from homeassistant.components.media_player.const import MediaPlayerEntityFeature
 from homeassistant.const import STATE_OFF, STATE_ON
 import homeassistant.helpers.config_validation as cv
 
@@ -90,12 +87,12 @@ class RotelDevice(MediaPlayerEntity):
     def supported_features(self):
         """Return the supported features."""
         return (
-            SUPPORT_TURN_ON
-            | SUPPORT_TURN_OFF
-            | SUPPORT_VOLUME_SET
-            | SUPPORT_VOLUME_MUTE
-            | SUPPORT_VOLUME_STEP
-            | SUPPORT_SELECT_SOURCE
+            MediaPlayerEntityFeature.TURN_ON
+            | MediaPlayerEntityFeature.TURN_OFF
+            | MediaPlayerEntityFeature.VOLUME_SET
+            | MediaPlayerEntityFeature.VOLUME_MUTE
+            | MediaPlayerEntityFeature.VOLUME_STEP
+            | MediaPlayerEntityFeature.SELECT_SOURCE
         )
 
     async def async_turn_on(self):
